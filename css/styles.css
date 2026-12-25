@@ -1,0 +1,67 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 42%, #1a2438 0%, #0a101d 58%, #04070e 100%);
+  -webkit-font-smoothing: antialiased;
+}
+
+#bouquet-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+
+#bouquet-canvas:active {
+  cursor: grabbing;
+}
+
+.greeting-overlay {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: max(26px, env(safe-area-inset-bottom));
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  padding: 0 20px;
+  pointer-events: none;
+}
+
+.greeting-text {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(1.9rem, 5.4vw, 3.05rem);
+  letter-spacing: 0.04em;
+  color: #fdf4e3;
+  text-align: center;
+  text-shadow:
+    0 2px 18px rgba(0, 0, 0, 0.72),
+    0 0 28px rgba(244, 198, 114, 0.45);
+  animation: gentleFloat 4.6s ease-in-out infinite;
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.94;
+  }
+  50% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
